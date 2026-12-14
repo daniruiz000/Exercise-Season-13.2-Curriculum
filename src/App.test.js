@@ -1,8 +1,30 @@
-import { render, screen } from '@testing-library/react';
-import App from './App';
+import { render, screen, fireEvent } from "@testing-library/react";
+import App from "./App";
 
-test('renders learn react link', () => {
+test("muestra la trayectoria y permite consultar proyectos", () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  expect(screen.getByRole("heading", {name: "Daniel Ruiz Maroto"})).toBeVisible();
+  expect(screen.getByText("Ver proyectos")).toHaveAttribute("href", "#proyectos");
+  const title = screen.getByText("Reservas y chat");
+  fireEvent.click(title);
+  expect(title.closest("details")).toHaveAttribute("open");
+});
+
+test("recupera los diez proyectos con captura y enlace", () => {
+  render(<App />);
+  const button = screen.getByRole("button", {name: "Ver los 10 proyectos"});
+  fireEvent.click(button);
+  expect(screen.getAllByRole("link", {name: /^Abrir /})).toHaveLength(10);
+  expect(screen.getAllByRole("img", {name: /^Captura de /})).toHaveLength(10);
+  fireEvent.click(button);
+  expect(button).toHaveAttribute("aria-expanded", "false");
+});
+test("filtra proyectos y mantiene el filtro al cambiar de idioma", () => {
+  render(<App />);
+  fireEvent.click(screen.getByRole("button", {name:"React"}));
+  expect(screen.getAllByRole("link", {name:/^Abrir /})).toHaveLength(2);
+  fireEvent.click(screen.getByRole("button", {name:"Switch to English"}));
+  expect(screen.getAllByRole("link", {name:/^Open /})).toHaveLength(2);
+  expect(document.documentElement.lang).toBe("en");
+  fireEvent.click(screen.getByRole("button", {name:"Cambiar a español"}));
 });
