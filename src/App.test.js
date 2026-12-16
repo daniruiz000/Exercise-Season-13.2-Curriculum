@@ -28,3 +28,17 @@ test("filtra proyectos y mantiene el filtro al cambiar de idioma", () => {
   expect(document.documentElement.lang).toBe("en");
   fireEvent.click(screen.getByRole("button", {name:"Cambiar a español"}));
 });
+
+test("links to both current CVs in both languages", () => {
+  render(<App />);
+  const es = "CV-Daniel-Ruiz-Maroto-ES.pdf";
+  const en = "CV-Daniel-Ruiz-Maroto-EN.pdf";
+  expect(screen.getByRole("link", {name: /Descargar CV.*castellano/})).toHaveAttribute("href", "/" + es);
+  expect(screen.getByRole("link", {name: /Descargar CV.*castellano/})).toHaveAttribute("download");
+  expect(screen.getByRole("link", {name: /Descargar CV.*ingl/})).toHaveAttribute("href", "/" + en);
+  fireEvent.click(screen.getByRole("button", {name: "Switch to English"}));
+  expect(screen.getByRole("link", {name: /Download CV.*Spanish/})).toHaveAttribute("href", "/" + es);
+  expect(screen.getByRole("link", {name: /Download CV.*English/})).toHaveAttribute("href", "/" + en);
+  expect(screen.getByText("Until June 2023")).toBeVisible();
+  fireEvent.click(screen.getByRole("button", {name: /Cambiar a espa/}));
+});
