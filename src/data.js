@@ -63,11 +63,11 @@ export const dataProject = [
   {
     id: 6,
     repo: 'Bootcam-Peliculas',
-    tags: ["Node.js","API"],
-    english: 'A film and TV catalogue with the TMDB API, a Node.js backend and a game I designed for the app.',
-    urlImg: process.env.PUBLIC_URL + '/Captura de pantalla 2023-07-09 215438.png',
-    title: 'TMDB Films',
-    text: 'Catálogo de cine y televisión con la API de TMDB, un backend en Node.js y un juego que diseñé para la aplicación.',
+    tags: ["React","Vite","API"],
+    english: 'I built CineScope with React and the TMDB API. Filter movies and series by genre or year, see where to watch them in Spain, save your picks and play a movie quiz.',
+    urlImg: process.env.PUBLIC_URL + '/cinescope.jpg',
+    title: 'CineScope',
+    text: 'Desarrollé CineScope con React y la API de TMDB. Filtra películas y series por género o año, consulta dónde verlas en España, guarda tus favoritas y juega al quiz de cine.',
     url: 'https://bootcam-films.onrender.com/',
   },
   {
